@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salón Control — Propuesta Dashboard Multi-Congregación</title>
+  <meta name="description" content="Propuesta interactiva estilo Apple Liquid Glass para que cada congregación gestione sus aires acondicionados, Zoom, bocinas, TVs y shutters únicamente en su horario asignado." />
+  <meta property="og:title" content="Salón Control — Dashboard Multi-Congregación" />
+  <meta property="og:description" content="Demo interactivo: 4 aires centrales + 1 split auxiliar, Zoom, TVs/Bocinas/Micrófonos, 2 shutters en móvil y auditoría del servidor." />
+  <meta property="og:image" content="https://somiltesesp.github.io/salon-control/assets/01_mockup_desktop_claro.jpg" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       Apple Liquid Glass Design System (Calm Light & Dark Themes)
+       ========================================================================= */
+    :root,
+    [data-theme="light"] {
+      --lg-bg-1: #eef4fb;
+      --lg-bg-2: #f6f4ef;
+      --lg-bg-3: #e3eef9;
+      --lg-orb-1: rgba(147, 197, 253, 0.42);
+      --lg-orb-2: rgba(196, 181, 253, 0.24);
+      --lg-orb-3: rgba(253, 230, 138, 0.24);
+
+      --lg-surface: rgba(255, 255, 255, 0.58);
+      --lg-surface-strong: rgba(255, 255, 255, 0.78);
+      --lg-surface-subtle: rgba(255, 255, 255, 0.36);
+      --lg-border: rgba(255, 255, 255, 0.78);
+      --lg-border-outer: rgba(15, 23, 42, 0.08);
+      --lg-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.03);
+      --lg-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --lg-shadow-sm: 0 4px 14px -4px rgba(15, 23, 42, 0.07);
+
+      --lg-text: #0f172a;
+      --lg-text-secondary: #475569;
+      --lg-text-muted: #64748b;
+
+      --lg-ac: #0284c7;
+      --lg-ac-soft: rgba(14, 165, 233, 0.14);
+      --lg-zoom: #059669;
+      --lg-zoom-soft: rgba(16, 185, 129, 0.15);
+      --lg-av: #4f46e5;
+      --lg-av-soft: rgba(99, 102, 241, 0.14);
+      --lg-shutter: #0d9488;
+      --lg-shutter-soft: rgba(20, 184, 166, 0.14);
+      --lg-danger: #dc2626;
+      --lg-danger-soft: rgba(239, 68, 68, 0.12);
+      --lg-warn: #b45309;
+      --lg-warn-soft: rgba(245, 158, 11, 0.14);
+
+      --lg-track: rgba(15, 23, 42, 0.12);
+      --lg-thumb: #ffffff;
+      --lg-pill-active: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="dark"] {
+      --lg-bg-1: #0d131c;
+      --lg-bg-2: #111824;
+      --lg-bg-3: #0b1119;
+      --lg-orb-1: rgba(56, 189, 248, 0.12);
+      --lg-orb-2: rgba(129, 140, 248, 0.11);
+      --lg-orb-3: rgba(52, 211, 153, 0.09);
+
+      --lg-surface: rgba(26, 35, 49, 0.56);
+      --lg-surface-strong: rgba(34, 45, 62, 0.74);
+      --lg-surface-subtle: rgba(20, 28, 40, 0.48);
+      --lg-border: rgba(255, 255, 255, 0.12);
+      --lg-border-outer: rgba(255, 255, 255, 0.06);
+      --lg-inset: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      --lg-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+      --lg-shadow-sm: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+
+      --lg-text: #f1f5f9;
+      --lg-text-secondary: #cbd5e1;
+      --lg-text-muted: #94a3b8;
+
+      --lg-ac: #38bdf8;
+      --lg-ac-soft: rgba(56, 189, 248, 0.16);
+      --lg-zoom: #34d399;
+      --lg-zoom-soft: rgba(52, 211, 153, 0.16);
+      --lg-av: #818cf8;
+      --lg-av-soft: rgba(129, 140, 248, 0.16);
+      --lg-shutter: #2dd4bf;
+      --lg-shutter-soft: rgba(45, 212, 191, 0.16);
+      --lg-danger: #f87171;
+      --lg-danger-soft: rgba(248, 113, 113, 0.16);
+      --lg-warn: #fbbf24;
+      --lg-warn-soft: rgba(251, 191, 36, 0.14);
+
+      --lg-track: rgba(255, 255, 255, 0.14);
+      --lg-thumb: #f8fafc;
+      --lg-pill-active: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      color: var(--lg-text);
+      background: linear-gradient(145deg, var(--lg-bg-1) 0%, var(--lg-bg-2) 52%, var(--lg-bg-3) 100%);
+      transition: background 0.35s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    select option {
+      background: var(--lg-bg-2);
+      color: var(--lg-text);
+    }
+
+    /* Ambient serene mesh orbs */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      transition: background 0.4s ease;
+    }
+    .orb-1 { width: 520px; height: 520px; top: -140px; left: -120px; background: var(--lg-orb-1); }
+    .orb-2 { width: 480px; height: 480px; top: 18%; right: -140px; background: var(--lg-orb-2); }
+    .orb-3 { width: 460px; height: 460px; bottom: -160px; left: 32%; background: var(--lg-orb-3); }
+
+    /* Liquid Glass Surfaces */
+    .glass-panel {
+      background: var(--lg-surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-inset), var(--lg-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .glass-card {
+      background: var(--lg-surface-strong);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-inset), var(--lg-shadow-sm);
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .glass-subtle {
+      background: var(--lg-surface-subtle);
+      border: 1px solid var(--lg-border-outer);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-pill {
+      background: var(--lg-surface-subtle);
+      border: 1px solid var(--lg-border-outer);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Apple-style Toggle Switch */
+    .apple-switch {
+      position: relative;
+      width: 46px;
+      height: 27px;
+      border-radius: 9999px;
+      background: var(--lg-track);
+      border: 1px solid var(--lg-border-outer);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 0;
+    }
+    .apple-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 9999px;
+      background: var(--lg-thumb);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .apple-switch[aria-checked="true"]::after {
+      transform: translateX(19px);
+    }
+    .apple-switch.accent-ac[aria-checked="true"] { background: var(--lg-ac); }
+    .apple-switch.accent-zoom[aria-checked="true"] { background: var(--lg-zoom); }
+    .apple-switch.accent-av[aria-checked="true"] { background: var(--lg-av); }
+    .apple-switch.accent-shutter[aria-checked="true"] { background: var(--lg-shutter); }
+
+    /* Apple-style Range Slider */
+    input[type="range"].liquid-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--lg-track);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].liquid-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--lg-thumb);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].liquid-range::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+    input[type="range"].liquid-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--lg-thumb);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+    }
+
+    /* Hold-to-confirm button fill */
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(20, 184, 166, 0.28), rgba(20, 184, 166, 0.48));
+      transition: none;
+      pointer-events: none;
+    }
+    .hold-btn.danger-hold .hold-fill {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.46));
+    }
+
+    /* Locked state visual cue */
+    .controls-locked {
+      opacity: 0.68;
+    }
+
+    /* Mobile Simulator Frame */
+    .mobile-simulator-shell {
+      max-width: 412px;
+      margin: 0 auto;
+      border-radius: 36px;
+      padding: 14px;
+      background: var(--lg-surface);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1.5px solid var(--lg-border);
+      box-shadow: var(--lg-inset), 0 28px 64px -18px rgba(15, 23, 42, 0.28);
+    }
+
+    /* Shutter slats visual */
+    .shutter-slats {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(13, 148, 136, 0.36) 0px,
+        rgba(13, 148, 136, 0.36) 4px,
+        transparent 4px,
+        transparent 7px
+      );
+      transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth subtle VU meter */
+    .vu-bar {
+      transition: width 0.25s ease;
+    }
+
+    /* Subtle pulse for live indicator */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+    .live-dot {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+
+    /* Toast styling */
+    .toast-enter {
+      animation: toastSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="appRoot" class="relative z-10 max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
+
+    <!-- Top Liquid Glass Navigation Bar -->
+    <header class="glass-panel rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Active Congregation Selector -->
+      <div class="flex flex-wrap items-center gap-3 min-w-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl flex items-center justify-center glass-card" style="color: var(--lg-ac);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-base font-semibold tracking-tight leading-tight">Salón Control</div>
+            <div class="text-xs leading-tight" style="color: var(--lg-text-muted);">Gestión Multi-Congregación</div>
+          </div>
+        </div>
+
+        <!-- Congregation Profile & Responsible Admin Switcher -->
+        <div class="flex flex-wrap items-center gap-2 glass-pill rounded-2xl px-2.5 py-1.5">
+          <span id="shiftDot" class="w-2.5 h-2.5 rounded-full flex-shrink-0"></span>
+          <select id="congregationSelect" aria-label="Seleccionar Congregación"
+            class="bg-transparent text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1"
+            style="color: var(--lg-text);">
+          </select>
+          <span class="text-xs opacity-35">|</span>
+          <select id="adminSelect" aria-label="Administrador Encargado"
+            class="bg-transparent text-xs focus:outline-none cursor-pointer pr-1"
+            style="color: var(--lg-text-secondary);">
+          </select>
+          <span id="shiftBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full"></span>
+        </div>
+      </div>
+
+      <!-- Center Tabs (Desktop Mode) -->
+      <nav id="desktopNav" class="flex items-center gap-1 glass-pill rounded-2xl p-1" aria-label="Secciones principales">
+        <button data-tab="panel" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Panel del Salón</button>
+        <button data-tab="shutters" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Apertura y Shutters</button>
+        <button data-tab="server" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Servidor y Registro</button>
+        <button data-tab="mockups" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all">Mockups</button>
+      </nav>
+
+      <!-- Right Controls: Device Preview + Light/Dark Toggle + Quick Close -->
+      <div class="flex items-center gap-2">
+        <!-- Desktop / Mobile Preview Toggle -->
+        <div class="glass-pill rounded-2xl p-1 flex items-center gap-0.5" title="Alternar vista computadora del salón vs. teléfono del administrador">
+          <button id="viewDesktopBtn" class="px-2.5 py-1 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25A2.25 2.25 0 0 1 5.25 3h13.5A2.25 2.25 0 0 1 21 5.25Z"/></svg>
+            <span class="hidden md:inline">Desktop</span>
+          </button>
+          <button id="viewMobileBtn" class="px-2.5 py-1 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+            <span class="hidden md:inline">Móvil</span>
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="glass-card rounded-2xl px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 cursor-pointer" title="Cambiar entre Modo Claro y Modo Oscuro">
+          <span id="themeIcon"></span>
+          <span id="themeLabel" class="hidden sm:inline">Claro</span>
+        </button>
+
+        <!-- Quick Close Hall Shortcut -->
+        <button id="quickCloseBtn" class="rounded-2xl px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all"
+          style="background: var(--lg-danger-soft); color: var(--lg-danger); border: 1px solid rgba(220,38,38,0.18);">
+          Cierre
+        </button>
+      </div>
+    </header>
+
+    <!-- Out-of-Hours / Shift Status Banner -->
+    <div id="shiftBanner"></div>
+
+    <!-- Main Dynamic Viewport (Renders either full Desktop layout or interactive Mobile Frame) -->
+    <main id="viewportHost"></main>
+  </div>
+
+  <!-- Confirmation Modal (Safe Closing / End Zoom) -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+    style="background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(8px);">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0"></div>
+        <div class="space-y-1">
+          <h3 id="modalTitle" class="text-base font-semibold"></h3>
+          <p id="modalDesc" class="text-xs leading-relaxed" style="color: var(--lg-text-secondary);"></p>
+        </div>
+      </div>
+      <div id="modalChecklist" class="space-y-1.5 text-xs"></div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="modalCancelBtn" class="glass-subtle px-4 py-2 rounded-2xl text-xs font-semibold cursor-pointer">Cancelar</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-2xl text-xs font-semibold text-white cursor-pointer transition-transform active:scale-95"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // Application State — Simulated Multi-Congregation Hall Control
+    // =========================================================================
+    const CONGREGATIONS = [
+      {
+        id: 'norte',
+        name: 'Congregación Norte',
+        short: 'Norte',
+        admins: ['Carlos M.', 'David R.', 'Samuel P.'],
+        scheduleLabel: 'Martes 19:00–21:30 · Domingo 09:00–12:00',
+        scheduleSlots: [
+          { day: 'Martes', hours: '19:00 – 21:30', preCool: '18:30' },
+          { day: 'Domingo', hours: '09:00 – 12:00', preCool: '08:30' }
+        ],
+        zoomRoomId: '842 1904 3310',
+        zoomTitle: 'Reunión Semanal · Norte',
+        colorVar: '--lg-ac'
+      },
+      {
+        id: 'sur',
+        name: 'Congregación Sur',
+        short: 'Sur',
+        admins: ['Andrés L.', 'Felipe G.'],
+        scheduleLabel: 'Miércoles 19:00–21:30 · Domingo 14:00–17:00',
+        scheduleSlots: [
+          { day: 'Miércoles', hours: '19:00 – 21:30', preCool: '18:30' },
+          { day: 'Domingo', hours: '14:00 – 17:00', preCool: '13:30' }
+        ],
+        zoomRoomId: '891 4402 7721',
+        zoomTitle: 'Reunión Semanal · Sur',
+        colorVar: '--lg-zoom'
+      },
+      {
+        id: 'este',
+        name: 'Congregación Este',
+        short: 'Este',
+        admins: ['Mateo V.', 'Lucas T.', 'José A.'],
+        scheduleLabel: 'Jueves 19:00–21:30 · Sábado 17:00–20:00',
+        scheduleSlots: [
+          { day: 'Jueves', hours: '19:00 – 21:30', preCool: '18:30' },
+          { day: 'Sábado', hours: '17:00 – 20:00', preCool: '16:30' }
+        ],
+        zoomRoomId: '815 6620 9044',
+        zoomTitle: 'Reunión Semanal · Este',
+        colorVar: '--lg-av'
+      }
+    ];
+
+    const MEDIA_CATALOG = {
+      musica: [
+        { title: 'Música Ambiental · Entrada del Salón', duration: '04:12', meta: 'Lista de Reunión · Pista 04' },
+        { title: 'Instrumental Serena · Melodía 12', duration: '03:48', meta: 'Lista de Reunión · Pista 05' },
+        { title: 'Música de Salida · Suave', duration: '04:30', meta: 'Lista de Reunión · Pista 06' }
+      ],
+      fotos: [
+        { title: 'Diapositiva 1 · Bienvenida y Horarios', duration: 'Foto 1/4', meta: 'Galería del Mes' },
+        { title: 'Diapositiva 2 · Texto Semanal', duration: 'Foto 2/4', meta: 'Galería del Mes' },
+        { title: 'Diapositiva 3 · Anuncios de la Congregación', duration: 'Foto 3/4', meta: 'Galería del Mes' },
+        { title: 'Diapositiva 4 · Recordatorio de Limpieza', duration: 'Foto 4/4', meta: 'Galería del Mes' }
+      ],
+      videos: [
+        { title: 'Video Principal de la Reunión', duration: '03:45', meta: 'HD 1080p · Audio por Bocinas + Zoom' },
+        { title: 'Video de Enseñanza · Parte 2', duration: '02:50', meta: 'HD 1080p · Listo para reproducir' },
+        { title: 'Video Informativo Mensual', duration: '04:15', meta: 'HD 1080p · Archivo Local' }
+      ],
+      zoom: [
+        { title: 'Proyectando Vista Galería de Zoom', duration: 'En vivo', meta: 'Televisiones sincronizadas con Zoom' }
+      ],
+      pausa: [
+        { title: 'Pantallas en Espera (Fondo Neutro)', duration: 'Standby', meta: 'Sin distracción visual en el salón' }
+      ]
+    };
+
+    const state = {
+      theme: 'light',
+      viewMode: 'desktop', // 'desktop' | 'mobile'
+      activeTab: 'panel',  // 'panel' | 'shutters' | 'server'
+      selectedCongId: 'norte',
+      activeShiftCongId: 'norte', // Which congregation currently has the active schedule window
+      selectedAdmin: 'Carlos M.',
+      logFilter: 'all',
+
+      serverLimits: {
+        minTemp: 20,
+        maxTemp: 25,
+        preCoolMinutes: 30,
+        autoOffMinutes: 20
+      },
+
+      acUnits: [
+        { id: 'c1', name: 'Central 1', zone: 'Frontal Izq', type: 'central', on: true, temp: 22, ambient: 23.2, mode: 'Frío' },
+        { id: 'c2', name: 'Central 2', zone: 'Frontal Der', type: 'central', on: true, temp: 22, ambient: 23.0, mode: 'Frío' },
+        { id: 'c3', name: 'Central 3', zone: 'Trasero Izq', type: 'central', on: true, temp: 23, ambient: 23.8, mode: 'Eco' },
+        { id: 'c4', name: 'Central 4', zone: 'Trasero Der', type: 'central', on: true, temp: 23, ambient: 23.6, mode: 'Eco' },
+        { id: 'aux', name: 'Sala Auxiliar', zone: 'Aire Split Normal', type: 'split', on: false, temp: 23, ambient: 25.1, mode: 'Frío' }
+      ],
+
+      zoom: {
+        live: true,
+        elapsedSeconds: 2535, // 00:42:15
+        participants: 38,
+        muteAll: true,
+        hallToZoom: true,
+        zoomToSpeakers: true,
+        shareScreen: true,
+        platformCam: true,
+        waitingRoom: true
+      },
+
+      tvs: {
+        on: true,
+        mode: 'videos', // 'musica' | 'fotos' | 'videos' | 'zoom' | 'pausa'
+        playing: true,
+        trackIndex: 0,
+        progress: 42
+      },
+
+      speakers: {
+        main: { label: 'Salón Principal', volume: 68, muted: false },
+        aux: { label: 'Sala Auxiliar', volume: 45, muted: false }
+      },
+
+      mics: [
+        { id: 'plataforma', label: 'Plataforma / Atril', level: 74, muted: false },
+        { id: 'pasillo1', label: 'Micrófono Pasillo 1', level: 62, muted: true },
+        { id: 'pasillo2', label: 'Micrófono Pasillo 2', level: 60, muted: true },
+        { id: 'auxiliar', label: 'Auxiliar / Entrevistas', level: 50, muted: true }
+      ],
+
+      shutters: [
+        { id: 'sh1', name: 'Shutter 1 · Entrada Principal', location: 'Acceso peatonal frontal', openPct: 100, moving: false },
+        { id: 'sh2', name: 'Shutter 2 · Puerta Lateral', location: 'Acceso parqueo / lateral', openPct: 0, moving: false }
+      ],
+
+      auditLogs: [
+        { time: '19:14', congId: 'norte', congName: 'Congregación Norte', admin: 'Carlos M.', cat: 'TV / Audio', action: 'Cambió Televisiones a modo Videos (Video Principal)' },
+        { time: '19:02', congId: 'norte', congName: 'Congregación Norte', admin: 'David R.', cat: 'Zoom', action: 'Inició sesión Zoom (ID 842 1904 3310) y activó Audio Salón → Zoom' },
+        { time: '18:36', congId: 'norte', congName: 'Congregación Norte', admin: 'Carlos M.', cat: 'A/C', action: 'Pre-enfriamiento: encendió 4 Aires Centrales a 22°C–23°C' },
+        { time: '18:31', congId: 'norte', congName: 'Congregación Norte', admin: 'Samuel P.', cat: 'Shutters', action: 'Abrió Shutter 1 · Entrada Principal desde app móvil' },
+        { time: 'Ayer 21:42', congId: 'este', congName: 'Congregación Este', admin: 'Mateo V.', cat: 'Cierre', action: 'Ejecutó Cierre Seguro del Salón y bajó ambos shutters' },
+        { time: 'Dom 17:18', congId: 'sur', congName: 'Congregación Sur', admin: 'Andrés L.', cat: 'Servidor', action: 'Apagado automático verificó 5/5 aires y TVs apagados' }
+      ]
+    };
+
+    // Helpers
+    function getSelectedCong() {
+      return CONGREGATIONS.find(c => c.id === state.selectedCongId) || CONGREGATIONS[0];
+    }
+
+    function getActiveShiftCong() {
+      return CONGREGATIONS.find(c => c.id === state.activeShiftCongId) || CONGREGATIONS[0];
+    }
+
+    function hasControlAccess() {
+      return state.selectedCongId === state.activeShiftCongId;
+    }
+
+    function nowTimeStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function formatTimer(totalSec) {
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function addLog(cat, action, congOverride) {
+      const cong = congOverride || getSelectedCong();
+      state.auditLogs.unshift({
+        time: nowTimeStr(),
+        congId: cong.id,
+        congName: cong.name,
+        admin: congOverride ? 'Admin Servidor' : state.selectedAdmin,
+        cat,
+        action
+      });
+      if (state.auditLogs.length > 40) state.auditLogs.pop();
+    }
+
+    function showToast(message, tone = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'var(--lg-ac)',
+        success: 'var(--lg-zoom)',
+        warn: 'var(--lg-warn)',
+        danger: 'var(--lg-danger)'
+      };
+      el.className = 'glass-panel rounded-2xl px-4 py-2.5 text-xs font-medium flex items-center gap-2.5 toast-enter pointer-events-auto';
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: ${colors[tone] || colors.info};"></span>
+        <span style="color: var(--lg-text);">${message}</span>
+      `;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3000);
+    }
+
+    function guardControl() {
+      if (hasControlAccess()) return true;
+      const cong = getSelectedCong();
+      showToast(`Bloqueado: ${cong.name} está fuera de su horario asignado (${cong.scheduleLabel}).`, 'warn');
+      return false;
+    }
+
+    // Modal Manager
+    let modalConfirmCallback = null;
+    function openModal({ title, desc, checklist = [], confirmLabel, danger = true, onConfirm }) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const iconWrap = document.getElementById('modalIconWrap');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      const listEl = document.getElementById('modalChecklist');
+      listEl.innerHTML = checklist.map(item => `
+        <div class="glass-subtle rounded-xl px-3 py-2 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full" style="background: ${danger ? 'var(--lg-danger)' : 'var(--lg-shutter)'};"></span>
+          <span>${item}</span>
+        </div>
+      `).join('');
+      iconWrap.style.background = danger ? 'var(--lg-danger-soft)' : 'var(--lg-shutter-soft)';
+      iconWrap.style.color = danger ? 'var(--lg-danger)' : 'var(--lg-shutter)';
+      iconWrap.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>`;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.textContent = confirmLabel;
+      confirmBtn.style.background = danger ? 'var(--lg-danger)' : 'var(--lg-shutter)';
+      modalConfirmCallback = onConfirm;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      modalConfirmCallback = null;
+    }
+
+    // =========================================================================
+    // Header & Banner Renderers
+    // =========================================================================
+    function renderHeaderControls() {
+      const congSelect = document.getElementById('congregationSelect');
+      congSelect.innerHTML = CONGREGATIONS.map(c =>
+        `<option value="${c.id}" ${c.id === state.selectedCongId ? 'selected' : ''}>${c.name}</option>`
+      ).join('');
+
+      const cong = getSelectedCong();
+      if (!cong.admins.includes(state.selectedAdmin)) {
+        state.selectedAdmin = cong.admins[0];
+      }
+      const adminSelect = document.getElementById('adminSelect');
+      adminSelect.innerHTML = cong.admins.map(a =>
+        `<option value="${a}" ${a === state.selectedAdmin ? 'selected' : ''}>Admin: ${a}</option>`
+      ).join('');
+
+      const active = hasControlAccess();
+      const shiftDot = document.getElementById('shiftDot');
+      const shiftBadge = document.getElementById('shiftBadge');
+      shiftDot.style.background = active ? 'var(--lg-zoom)' : 'var(--lg-warn)';
+      shiftDot.className = active ? 'w-2.5 h-2.5 rounded-full flex-shrink-0 live-dot' : 'w-2.5 h-2.5 rounded-full flex-shrink-0';
+      shiftBadge.textContent = active ? 'Turno Activo' : 'Fuera de Horario';
+      shiftBadge.style.background = active ? 'var(--lg-zoom-soft)' : 'var(--lg-warn-soft)';
+      shiftBadge.style.color = active ? 'var(--lg-zoom)' : 'var(--lg-warn)';
+
+      // Desktop Tabs highlight
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === state.activeTab;
+        btn.style.background = isCurrent ? 'var(--lg-pill-active)' : 'transparent';
+        btn.style.color = isCurrent ? 'var(--lg-text)' : 'var(--lg-text-secondary)';
+        btn.style.boxShadow = isCurrent ? 'var(--lg-shadow-sm)' : 'none';
+      });
+
+      // Desktop vs Mobile toggle highlight
+      const desktopBtn = document.getElementById('viewDesktopBtn');
+      const mobileBtn = document.getElementById('viewMobileBtn');
+      const isDesk = state.viewMode === 'desktop';
+      desktopBtn.style.background = isDesk ? 'var(--lg-pill-active)' : 'transparent';
+      desktopBtn.style.color = isDesk ? 'var(--lg-text)' : 'var(--lg-text-muted)';
+      mobileBtn.style.background = !isDesk ? 'var(--lg-pill-active)' : 'transparent';
+      mobileBtn.style.color = !isDesk ? 'var(--lg-text)' : 'var(--lg-text-muted)';
+
+      // Hide desktop nav when in mobile simulator (mobile has bottom Liquid Glass bar)
+      document.getElementById('desktopNav').style.display = isDesk ? 'flex' : 'none';
+
+      // Theme icon/label
+      const isLight = state.theme === 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeLabel').textContent = isLight ? 'Claro' : 'Oscuro';
+      document.getElementById('themeIcon').innerHTML = isLight
+        ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>`
+        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>`;
+    }
+
+    function renderShiftBanner() {
+      const host = document.getElementById('shiftBanner');
+      const cong = getSelectedCong();
+      const activeShift = getActiveShiftCong();
+      if (hasControlAccess()) {
+        host.innerHTML = `
+          <div class="glass-subtle rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold" style="color: var(--lg-zoom);">Privilegios Completos Activos</span>
+              <span style="color: var(--lg-text-secondary);">· ${cong.name} (${cong.scheduleLabel})</span>
+              <span class="hidden sm:inline" style="color: var(--lg-text-muted);">· Todas las congregaciones tienen el mismo nivel de administración en su horario.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span style="color: var(--lg-text-muted);">Límites servidor: ${state.serverLimits.minTemp}°C–${state.serverLimits.maxTemp}°C · Auto-apagado +${state.serverLimits.autoOffMinutes}m</span>
+            </div>
+          </div>
+        `;
+      } else {
+        host.innerHTML = `
+          <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+            style="border-color: rgba(245, 158, 11, 0.35); background: var(--lg-warn-soft);">
+            <div class="flex items-start sm:items-center gap-2.5">
+              <svg class="w-4 h-4 flex-shrink-0 mt-0.5 sm:mt-0" style="color: var(--lg-warn);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+              </svg>
+              <div>
+                <span class="font-semibold" style="color: var(--lg-warn);">Modo Solo Lectura — Fuera de Horario Asignado.</span>
+                <span style="color: var(--lg-text);"> Tu horario es <strong>${cong.scheduleLabel}</strong> (pre-enfriamiento ${state.serverLimits.preCoolMinutes} min antes). En turno actual: <strong>${activeShift.name}</strong>.</span>
+              </div>
+            </div>
+            <button id="simulateShiftBtn" class="px-3.5 py-1.5 rounded-xl font-semibold cursor-pointer transition-all flex-shrink-0"
+              style="background: var(--lg-surface-strong); color: var(--lg-text); border: 1px solid var(--lg-border);">
+              Simular turno de ${cong.short}
+            </button>
+          </div>
+        `;
+        document.getElementById('simulateShiftBtn').addEventListener('click', () => {
+          state.activeShiftCongId = state.selectedCongId;
+          addLog('Horario', `Inicio de turno activado para ${cong.name} (mismos privilegios habilitados)`);
+          showToast(`Ahora estás demostrando el turno activo de ${cong.name}.`, 'success');
+          renderAll();
+        });
+      }
+    }
+
+    // =========================================================================
+    // Column 1: Aires Acondicionados (4 Centrales + 1 Split Sala Auxiliar)
+    // =========================================================================
+    function buildACColumnHTML(compact = false) {
+      const centrals = state.acUnits.filter(u => u.type === 'central');
+      const split = state.acUnits.find(u => u.type === 'split');
+      const activeCentrals = centrals.filter(u => u.on).length;
+      const allCentralsOn = activeCentrals === centrals.length;
+      const lockedCls = hasControlAccess() ? '' : 'controls-locked';
+
+      return `
+        <section class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 ${lockedCls}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-2xl flex items-center justify-center" style="background: var(--lg-ac-soft); color: var(--lg-ac);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18-3 3m3-3 3 3m-3 15-3-3m3 3 3-3M3 12h18M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-base font-semibold leading-tight">Aires Acondicionados</h2>
+                <p class="text-xs" style="color: var(--lg-text-muted);">4 centrales del salón + 1 split auxiliar</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--lg-ac-soft); color: var(--lg-ac);">
+              ${state.acUnits.filter(u => u.on).length}/5 activos
+            </span>
+          </div>
+
+          <!-- Master 4 Centrales Control -->
+          <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2"
+            style="${activeCentrals > 0 ? 'border-color: rgba(14,165,233,0.32);' : ''}">
+            <div>
+              <div class="text-sm font-semibold">4 Aires Centrales · Salón</div>
+              <div class="text-xs" style="color: var(--lg-text-muted);">${activeCentrals} de 4 encendidos</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-ac-preset="reunion" class="glass-subtle px-2.5 py-1 rounded-xl text-xs font-medium cursor-pointer hover:opacity-85">22°C</button>
+              <button data-ac-preset="eco" class="glass-subtle px-2.5 py-1 rounded-xl text-xs font-medium cursor-pointer hover:opacity-85">Eco 24°C</button>
+              <button id="masterCentralsToggle" role="switch" aria-checked="${allCentralsOn}" aria-label="Encender o apagar los 4 centrales"
+                class="apple-switch accent-ac"></button>
+            </div>
+          </div>
+
+          <!-- 2x2 Grid for 4 Central Units -->
+          <div class="grid ${compact ? 'grid-cols-1' : 'grid-cols-2'} gap-2.5">
+            ${centrals.map(u => `
+              <div class="glass-card rounded-2xl p-3 flex flex-col justify-between gap-2.5"
+                style="${u.on ? '' : 'opacity: 0.72;'}">
+                <div class="flex items-start justify-between gap-1">
+                  <div>
+                    <div class="text-sm font-semibold leading-tight">${u.name}</div>
+                    <div class="text-[11px]" style="color: var(--lg-text-muted);">${u.zone} · Amb ${u.ambient.toFixed(1)}°</div>
+                  </div>
+                  <button data-ac-toggle="${u.id}" role="switch" aria-checked="${u.on}" aria-label="Encender ${u.name}"
+                    class="apple-switch accent-ac" style="transform: scale(0.84); transform-origin: right center;"></button>
+                </div>
+
+                <div class="flex items-center justify-between gap-1">
+                  <button data-ac-delta="${u.id}:-1" class="w-8 h-8 rounded-xl glass-subtle text-base font-semibold flex items-center justify-center cursor-pointer active:scale-95">−</button>
+                  <div class="text-center">
+                    <div class="text-xl font-bold tabular-nums leading-none" style="color: ${u.on ? 'var(--lg-text)' : 'var(--lg-text-muted)'};">${u.temp}°C</div>
+                  </div>
+                  <button data-ac-delta="${u.id}:1" class="w-8 h-8 rounded-xl glass-subtle text-base font-semibold flex items-center justify-center cursor-pointer active:scale-95">+</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1">
+                  ${['Frío', 'Eco'].map(mode => {
+                    const active = u.on && u.mode === mode;
+                    return `<button data-ac-mode="${u.id}:${mode}" class="py-1 rounded-xl text-[11px] font-medium cursor-pointer transition-all"
+                      style="background: ${active ? 'var(--lg-ac-soft)' : 'var(--lg-surface-subtle)'}; color: ${active ? 'var(--lg-ac)' : 'var(--lg-text-muted)'};">
+                      ${mode}
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Separated Card: Auxiliary Small Room Split AC -->
+          <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2.5" style="${split.on ? 'border-color: rgba(14,165,233,0.32);' : 'opacity: 0.8;'}">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">Sala Auxiliar · Aire Split</div>
+                <div class="text-xs" style="color: var(--lg-text-muted);">Unidad independiente · Amb ${split.ambient.toFixed(1)}°C</div>
+              </div>
+              <button data-ac-toggle="${split.id}" role="switch" aria-checked="${split.on}" aria-label="Encender Aire Sala Auxiliar"
+                class="apple-switch accent-ac"></button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button data-ac-delta="${split.id}:-1" class="w-8 h-8 rounded-xl glass-subtle text-base font-semibold flex items-center justify-center cursor-pointer active:scale-95">−</button>
+                <span class="text-lg font-bold tabular-nums w-12 text-center">${split.temp}°C</span>
+                <button data-ac-delta="${split.id}:1" class="w-8 h-8 rounded-xl glass-subtle text-base font-semibold flex items-center justify-center cursor-pointer active:scale-95">+</button>
+              </div>
+              <div class="flex items-center gap-1">
+                ${['Frío', 'Eco', 'Vent.'].map(mode => {
+                  const active = split.on && split.mode === mode;
+                  return `<button data-ac-mode="${split.id}:${mode}" class="px-2.5 py-1 rounded-xl text-[11px] font-medium cursor-pointer"
+                    style="background: ${active ? 'var(--lg-ac-soft)' : 'var(--lg-surface-subtle)'}; color: ${active ? 'var(--lg-ac)' : 'var(--lg-text-muted)'};">
+                    ${mode}
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] flex items-center justify-between px-1" style="color: var(--lg-text-muted);">
+            <span>Rango protegido: ${state.serverLimits.minTemp}°C – ${state.serverLimits.maxTemp}°C</span>
+            <span>Auto-apagado activo</span>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // Column 2: Zoom
+    // =========================================================================
+    function buildZoomColumnHTML() {
+      const z = state.zoom;
+      const cong = getSelectedCong();
+      const lockedCls = hasControlAccess() ? '' : 'controls-locked';
+
+      const toggles = [
+        { key: 'muteAll', label: 'Silenciar Participantes', sub: 'Evita ruidos desde casa al entrar' },
+        { key: 'hallToZoom', label: 'Audio Salón → Zoom', sub: 'Envía micrófonos y multimedia a Zoom' },
+        { key: 'zoomToSpeakers', label: 'Zoom → Bocinas', sub: 'Escuchar participaciones en el salón' },
+        { key: 'shareScreen', label: 'Compartir Pantalla TV', sub: 'Muestra videos y fotos en Zoom' },
+        { key: 'platformCam', label: 'Cámara de Plataforma', sub: 'Vista principal del atril' },
+        { key: 'waitingRoom', label: 'Sala de Espera', sub: 'Verificación de asistentes por anfitrión' }
+      ];
+
+      return `
+        <section class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 ${lockedCls}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-2xl flex items-center justify-center" style="background: var(--lg-zoom-soft); color: var(--lg-zoom);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-base font-semibold leading-tight">Zoom</h2>
+                <p class="text-xs" style="color: var(--lg-text-muted);">${cong.zoomTitle}</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg glass-subtle" style="color: var(--lg-text-secondary);">
+              ID ${cong.zoomRoomId}
+            </span>
+          </div>
+
+          <!-- Live Status Pill Card -->
+          <div class="rounded-2xl p-3.5 flex items-center justify-between gap-2"
+            style="background: ${z.live ? 'var(--lg-zoom-soft)' : 'var(--lg-surface-subtle)'}; border: 1px solid ${z.live ? 'rgba(16,185,129,0.28)' : 'var(--lg-border-outer)'};">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full ${z.live ? 'live-dot' : ''}" style="background: ${z.live ? 'var(--lg-zoom)' : 'var(--lg-text-muted)'};"></span>
+              <div>
+                <div class="text-sm font-semibold" style="color: ${z.live ? 'var(--lg-zoom)' : 'var(--lg-text)'};">
+                  ${z.live ? 'Sesión En Vivo' : 'Sesión En Espera'}
+                </div>
+                <div class="text-xs tabular-nums" style="color: var(--lg-text-secondary);">
+                  ${z.live ? `<span id="zoomTimerText">${formatTimer(z.elapsedSeconds)}</span> · ${z.participants} conectados` : 'Lista para iniciar en tu turno'}
+                </div>
+              </div>
+            </div>
+            ${z.live ? `<button id="pingZoomMuteBtn" class="glass-card px-2.5 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer">Silenciar ahora</button>` : ''}
+          </div>
+
+          <!-- Zoom Controls List -->
+          <div class="flex flex-col gap-2 flex-1">
+            ${toggles.map(t => `
+              <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-medium leading-tight">${t.label}</div>
+                  <div class="text-[11px] truncate" style="color: var(--lg-text-muted);">${t.sub}</div>
+                </div>
+                <button data-zoom-toggle="${t.key}" role="switch" aria-checked="${z[t.key]}" aria-label="${t.label}"
+                  class="apple-switch accent-zoom"></button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Start / End Session CTA -->
+          <button id="zoomSessionBtn" class="w-full py-3 rounded-2xl text-sm font-semibold cursor-pointer transition-all active:scale-[0.99]"
+            style="${z.live
+              ? 'background: var(--lg-danger-soft); color: var(--lg-danger); border: 1px solid rgba(220,38,38,0.22);'
+              : 'background: var(--lg-zoom); color: #ffffff; box-shadow: 0 8px 20px -6px rgba(5,150,105,0.45);'}">
+            ${z.live ? 'Finalizar Sesión de Zoom' : 'Iniciar Reunión Zoom'}
+          </button>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // Column 3: Audio, Micrófonos y Televisiones (Música, Fotos y Videos)
+    // =========================================================================
+    function buildAudioVideoColumnHTML() {
+      const tv = state.tvs;
+      const items = MEDIA_CATALOG[tv.mode] || MEDIA_CATALOG.videos;
+      const currentItem = items[tv.trackIndex % items.length];
+      const lockedCls = hasControlAccess() ? '' : 'controls-locked';
+
+      const modes = [
+        { id: 'musica', label: 'Música' },
+        { id: 'fotos', label: 'Fotos' },
+        { id: 'videos', label: 'Videos' },
+        { id: 'zoom', label: 'Zoom' },
+        { id: 'pausa', label: 'Pausa' }
+      ];
+
+      const mainVolVisual = state.speakers.main.muted ? 0 : state.speakers.main.volume;
+
+      return `
+        <section class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 ${lockedCls}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-2xl flex items-center justify-center" style="background: var(--lg-av-soft); color: var(--lg-av);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-base font-semibold leading-tight">Audio, Micrófonos y TVs</h2>
+                <p class="text-xs" style="color: var(--lg-text-muted);">Música, fotos, videos y sonido del salón</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Televisiones / Multimedia Card -->
+          <div class="glass-card rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">Televisiones del Salón</div>
+                <div class="text-[11px]" style="color: var(--lg-text-muted);">${tv.on ? 'Pantallas encendidas · HDMI Multimedia' : 'Pantallas apagadas'}</div>
+              </div>
+              <button id="tvPowerToggle" role="switch" aria-checked="${tv.on}" aria-label="Encender o apagar televisiones"
+                class="apple-switch accent-av"></button>
+            </div>
+
+            <!-- Source Segmented Control: Música / Fotos / Videos / Zoom / Pausa -->
+            <div class="grid grid-cols-5 gap-1 p-1 rounded-xl glass-subtle" style="${tv.on ? '' : 'opacity:0.5;'}">
+              ${modes.map(m => {
+                const active = tv.on && tv.mode === m.id;
+                return `<button data-tv-mode="${m.id}" class="py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-all"
+                  style="background: ${active ? 'var(--lg-av)' : 'transparent'}; color: ${active ? '#ffffff' : 'var(--lg-text-secondary)'};">
+                  ${m.label}
+                </button>`;
+              }).join('')}
+            </div>
+
+            <!-- Active Media Mini-Bar -->
+            <div class="glass-subtle rounded-xl p-2.5 flex items-center justify-between gap-2.5" style="${tv.on ? '' : 'opacity:0.5;'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <button id="mediaPlayBtn" class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 cursor-pointer"
+                  style="background: var(--lg-av-soft); color: var(--lg-av);" title="Reproducir / Pausar">
+                  ${tv.playing && tv.mode !== 'pausa'
+                    ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`
+                    : `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`}
+                </button>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">${currentItem.title}</div>
+                  <div class="text-[11px] truncate" style="color: var(--lg-text-muted);">${currentItem.meta}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <button id="mediaPrevBtn" class="w-7 h-7 rounded-lg glass-card flex items-center justify-center text-xs cursor-pointer" title="Anterior">‹</button>
+                <button id="mediaNextBtn" class="w-7 h-7 rounded-lg glass-card flex items-center justify-center text-xs cursor-pointer" title="Siguiente">›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bocinas (Speakers) Card -->
+          <div class="glass-card rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold">Bocinas</div>
+              <span class="text-[11px] font-medium" style="color: var(--lg-text-muted);">Nivel de salida</span>
+            </div>
+
+            ${['main', 'aux'].map(key => {
+              const sp = state.speakers[key];
+              return `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium">${sp.label}</span>
+                    <div class="flex items-center gap-2">
+                      <span data-spk-readout="${key}" class="tabular-nums font-semibold" style="color: ${sp.muted ? 'var(--lg-danger)' : 'var(--lg-av)'};">
+                        ${sp.muted ? 'Silenciado' : sp.volume + '%'}
+                      </span>
+                      <button data-spk-mute="${key}" class="px-2 py-0.5 rounded-lg text-[11px] font-medium cursor-pointer"
+                        style="background: ${sp.muted ? 'var(--lg-danger-soft)' : 'var(--lg-surface-subtle)'}; color: ${sp.muted ? 'var(--lg-danger)' : 'var(--lg-text-secondary)'};">
+                        ${sp.muted ? 'Activar' : 'Mute'}
+                      </button>
+                    </div>
+                  </div>
+                  <input type="range" min="0" max="100" value="${sp.volume}" data-spk-vol="${key}"
+                    class="liquid-range" style="accent-color: var(--lg-av);" />
+                </div>
+              `;
+            }).join('')}
+
+            <!-- Subtle Live Audio Level Indicator -->
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--lg-track);">
+              <div id="vuMeterBar" class="vu-bar h-full rounded-full"
+                style="width: ${Math.max(6, Math.round(mainVolVisual * 0.72))}%; background: linear-gradient(90deg, var(--lg-ac), var(--lg-av));"></div>
+            </div>
+          </div>
+
+          <!-- Micrófonos Card -->
+          <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold">Micrófonos</div>
+              <button id="muteAisleMicsBtn" class="text-[11px] font-medium px-2.5 py-1 rounded-xl glass-subtle cursor-pointer"
+                style="color: var(--lg-text-secondary);">
+                Silenciar pasillos
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              ${state.mics.map(m => `
+                <div class="flex items-center gap-2.5">
+                  <div class="w-28 sm:w-32 text-xs font-medium truncate" style="color: ${m.muted ? 'var(--lg-text-muted)' : 'var(--lg-text)'};">${m.label}</div>
+                  <input type="range" min="0" max="100" value="${m.level}" data-mic-level="${m.id}"
+                    class="liquid-range flex-1" ${m.muted ? 'style="opacity:0.45;"' : ''} />
+                  <button data-mic-mute="${m.id}" class="w-14 py-1 rounded-xl text-[11px] font-semibold cursor-pointer text-center flex-shrink-0"
+                    style="background: ${m.muted ? 'var(--lg-surface-subtle)' : 'var(--lg-av-soft)'}; color: ${m.muted ? 'var(--lg-text-muted)' : 'var(--lg-av)'};">
+                    ${m.muted ? 'Off' : 'En vivo'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // Tab 2: Apertura y Cierre · 2 Puertas con Shutter
+    // =========================================================================
+    function buildShuttersViewHTML(isMobileLayout = false) {
+      const lockedCls = hasControlAccess() ? '' : 'controls-locked';
+      const activeAC = state.acUnits.filter(u => u.on).length;
+
+      return `
+        <div class="${isMobileLayout ? 'space-y-3.5' : 'max-w-4xl mx-auto space-y-4'} ${lockedCls}">
+          <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl flex items-center justify-center" style="background: var(--lg-shutter-soft); color: var(--lg-shutter);">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h6m-6 3h6m-6 3h6m-6 3h6"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-semibold leading-tight">Apertura y Cierre · 2 Puertas Shutter</h2>
+                  <p class="text-xs" style="color: var(--lg-text-muted);">Pensado para que los administradores encargados abran o cierren desde su teléfono</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full glass-subtle" style="color: var(--lg-text-secondary);">
+                Confirmación anti-toque accidental
+              </span>
+            </div>
+          </div>
+
+          <!-- 2 Shutter Cards -->
+          <div class="grid ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'} gap-4">
+            ${state.shutters.map(sh => {
+              const isOpen = sh.openPct >= 50;
+              const statusText = sh.moving ? 'En movimiento...' : (isOpen ? 'Abierta' : 'Cerrada');
+              const closedHeightPct = 100 - sh.openPct;
+              return `
+                <div class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-sm sm:text-base font-semibold">${sh.name}</div>
+                      <div class="text-xs" style="color: var(--lg-text-muted);">${sh.location}</div>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full"
+                      style="background: ${isOpen ? 'var(--lg-shutter-soft)' : 'var(--lg-surface-subtle)'}; color: ${isOpen ? 'var(--lg-shutter)' : 'var(--lg-text-secondary)'};">
+                      ${statusText}
+                    </span>
+                  </div>
+
+                  <!-- Visual Shutter Curtain Preview -->
+                  <div class="relative h-24 rounded-2xl overflow-hidden glass-subtle flex flex-col justify-between">
+                    <div class="shutter-slats w-full border-b" style="height: ${closedHeightPct}%; border-color: rgba(13,148,136,0.45);"></div>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span class="text-xs font-semibold px-2.5 py-1 rounded-full glass-card tabular-nums">
+                        Apertura: ${sh.openPct}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Hold-to-Confirm Tactile Button -->
+                  <button data-shutter-hold="${sh.id}"
+                    class="hold-btn ${isOpen ? 'danger-hold' : ''} w-full py-3 px-4 rounded-2xl glass-card text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                    style="color: ${isOpen ? 'var(--lg-danger)' : 'var(--lg-shutter)'};">
+                    <div class="hold-fill"></div>
+                    <span class="relative z-10 flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="${isOpen ? 'M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3' : 'M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18'}"/>
+                      </svg>
+                      ${isOpen ? 'Mantener presionado para Cerrar' : 'Mantener presionado para Abrir'}
+                    </span>
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Safe Closing Routine Card -->
+          <div class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            style="border-color: rgba(220, 38, 38, 0.22);">
+            <div class="space-y-1">
+              <div class="text-sm sm:text-base font-semibold">Cierre Seguro del Salón</div>
+              <p class="text-xs" style="color: var(--lg-text-secondary);">
+                Al terminar la reunión: apaga los 5 aires, apaga las TVs, silencia bocinas y micrófonos, finaliza Zoom y cierra ambos shutters con registro en auditoría.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                <span class="px-2 py-0.5 rounded-full glass-subtle">5 A/C: ${activeAC} activos</span>
+                <span class="px-2 py-0.5 rounded-full glass-subtle">TVs: ${state.tvs.on ? 'Encendidas' : 'Apagadas'}</span>
+                <span class="px-2 py-0.5 rounded-full glass-subtle">Zoom: ${state.zoom.live ? 'En vivo' : 'Finalizado'}</span>
+              </div>
+            </div>
+            <button id="safeCloseRoutineBtn" class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-white cursor-pointer flex-shrink-0 transition-transform active:scale-95"
+              style="background: var(--lg-danger); box-shadow: 0 10px 22px -8px rgba(220,38,38,0.45);">
+              Ejecutar Cierre Seguro
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Tab 3: Servidor y Registro (Backend Admin Peace-of-Mind View)
+    // =========================================================================
+    function buildServerViewHTML(isMobileLayout = false) {
+      const filteredLogs = state.logFilter === 'all'
+        ? state.auditLogs
+        : state.auditLogs.filter(l => l.congId === state.logFilter);
+
+      const bridges = [
+        { name: 'Servidor A/C Actual', detail: '4 centrales + 1 split · API Local', status: 'Conectado' },
+        { name: 'Puente Zoom', detail: '3 perfiles sin conflictos', status: 'Sincronizado' },
+        { name: 'PC Cabina (TVs y Audio)', detail: 'Música, fotos, videos y 4 mics', status: 'En línea' },
+        { name: 'Controlador Shutters', detail: '2 motores con confirmación segura', status: 'Protegido' }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <!-- Hardware Bridge Status Cards -->
+          <div class="grid ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-4'} gap-3">
+            ${bridges.map(b => `
+              <div class="glass-panel rounded-2xl p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold">${b.name}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--lg-zoom-soft); color: var(--lg-zoom);">${b.status}</span>
+                </div>
+                <div class="text-[11px]" style="color: var(--lg-text-muted);">${b.detail}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'} gap-4">
+            <!-- Left: Server Protection Limits & Weekly Schedule -->
+            <div class="${isMobileLayout ? '' : 'lg:col-span-5'} space-y-4">
+              <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3.5">
+                <div>
+                  <h2 class="text-base font-semibold">Reglas de Protección del Servidor</h2>
+                  <p class="text-xs" style="color: var(--lg-text-muted);">Ahorro eléctrico y control técnico sin restringir la autonomía de cada congregación en su turno</p>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                  <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-semibold">Temperatura mínima permitida</div>
+                      <div class="text-[11px]" style="color: var(--lg-text-muted);">Evita sobrecarga en compresores</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button data-limit="minTemp:-1" class="w-7 h-7 rounded-lg glass-subtle font-bold cursor-pointer">−</button>
+                      <span class="w-10 text-center font-bold tabular-nums">${state.serverLimits.minTemp}°C</span>
+                      <button data-limit="minTemp:1" class="w-7 h-7 rounded-lg glass-subtle font-bold cursor-pointer">+</button>
+                    </div>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-semibold">Temperatura máxima permitida</div>
+                      <div class="text-[11px]" style="color: var(--lg-text-muted);">Rango confortable de referencia</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button data-limit="maxTemp:-1" class="w-7 h-7 rounded-lg glass-subtle font-bold cursor-pointer">−</button>
+                      <span class="w-10 text-center font-bold tabular-nums">${state.serverLimits.maxTemp}°C</span>
+                      <button data-limit="maxTemp:1" class="w-7 h-7 rounded-lg glass-subtle font-bold cursor-pointer">+</button>
+                    </div>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-semibold">Pre-enfriamiento antes del turno</div>
+                      <div class="text-[11px]" style="color: var(--lg-text-muted);">Habilita el perfil antes de la hora</div>
+                    </div>
+                    <select id="preCoolSelect" class="glass-subtle rounded-xl px-2.5 py-1 font-semibold cursor-pointer" style="color: var(--lg-text);">
+                      ${[15, 30, 45].map(m => `<option value="${m}" ${state.serverLimits.preCoolMinutes === m ? 'selected' : ''}>${m} min antes</option>`).join('')}
+                    </select>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-semibold">Apagado automático de respaldo</div>
+                      <div class="text-[11px]" style="color: var(--lg-text-muted);">Si olvidan apagar A/C o TVs tras el cierre</div>
+                    </div>
+                    <select id="autoOffSelect" class="glass-subtle rounded-xl px-2.5 py-1 font-semibold cursor-pointer" style="color: var(--lg-text);">
+                      ${[15, 20, 30].map(m => `<option value="${m}" ${state.serverLimits.autoOffMinutes === m ? 'selected' : ''}>+${m} min</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Equal-Privilege Weekly Schedule -->
+              <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-semibold">Horarios sin Traslapes (3 Congregaciones)</h3>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--lg-zoom-soft); color: var(--lg-zoom);">0 conflictos</span>
+                </div>
+                <div class="space-y-2">
+                  ${CONGREGATIONS.map(c => {
+                    const isTurn = c.id === state.activeShiftCongId;
+                    return `
+                      <div class="glass-card rounded-2xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: var(${c.colorVar});"></span>
+                            <span class="text-xs font-semibold">${c.name}</span>
+                          </div>
+                          ${isTurn
+                            ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--lg-zoom-soft); color: var(--lg-zoom);">En turno ahora</span>`
+                            : `<button data-activate-turn="${c.id}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full glass-subtle cursor-pointer">Activar turno demo</button>`}
+                        </div>
+                        <div class="text-[11px]" style="color: var(--lg-text-secondary);">${c.scheduleLabel}</div>
+                        <div class="text-[11px]" style="color: var(--lg-text-muted);">Administradores: ${c.admins.join(', ')}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Live Audit Log -->
+            <div class="${isMobileLayout ? '' : 'lg:col-span-7'} glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold">Registro de Auditoría en Vivo</h2>
+                  <p class="text-xs" style="color: var(--lg-text-muted);">Cada cambio que hagas en el demo aparece registrado automáticamente aquí</p>
+                </div>
+                <div class="flex flex-wrap gap-1 glass-pill rounded-xl p-1">
+                  ${[
+                    { id: 'all', label: 'Todas' },
+                    { id: 'norte', label: 'Norte' },
+                    { id: 'sur', label: 'Sur' },
+                    { id: 'este', label: 'Este' }
+                  ].map(f => `
+                    <button data-log-filter="${f.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer"
+                      style="background: ${state.logFilter === f.id ? 'var(--lg-pill-active)' : 'transparent'}; color: ${state.logFilter === f.id ? 'var(--lg-text)' : 'var(--lg-text-muted)'};">
+                      ${f.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-2 max-h-[480px] overflow-y-auto pr-1">
+                ${filteredLogs.map(log => `
+                  <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-start justify-between gap-3 text-xs">
+                    <div class="space-y-0.5 min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-semibold">${log.congName}</span>
+                        <span style="color: var(--lg-text-muted);">· ${log.admin}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full glass-subtle">${log.cat}</span>
+                      </div>
+                      <div style="color: var(--lg-text-secondary);">${log.action}</div>
+                    </div>
+                    <span class="text-[11px] font-mono tabular-nums flex-shrink-0" style="color: var(--lg-text-muted);">${log.time}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Tab 4: Galería de Mockups Visuales (Nano Banana · Apple Liquid Glass)
+    // =========================================================================
+    function buildMockupsViewHTML(isMobileLayout = false) {
+      const cards = [
+        {
+          title: 'Vista Desktop · Modo Claro (Apple Liquid Glass)',
+          desc: 'Panel principal compacto para la computadora del salón: 4 aires centrales + 1 split auxiliar, Zoom y TVs/Bocinas/Micrófonos.',
+          src: 'assets/01_mockup_desktop_claro.jpg',
+          badge: 'Desktop 16:9'
+        },
+        {
+          title: 'Vista Desktop · Modo Oscuro (Cabina de Sonido)',
+          desc: 'Versión oscura de bajo brillo para operar sin distraer al auditorio durante videos o presentaciones.',
+          src: 'assets/02_mockup_desktop_oscuro.jpg',
+          badge: 'Modo Cabina'
+        },
+        {
+          title: 'Vista Móvil · Apertura y Cierre de 2 Shutters',
+          desc: 'Control desde el teléfono de los administradores encargados con confirmación de seguridad y Cierre Seguro del Salón.',
+          src: 'assets/03_mockup_movil_shutters.jpg',
+          badge: 'Móvil 9:16'
+        }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <div class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold">Galería de Referencias Visuales</h2>
+              <p class="text-xs" style="color: var(--lg-text-muted);">Mockups conceptuales estilo Apple Liquid Glass listos para compartir o descargar por WhatsApp</p>
+            </div>
+            <span class="text-[11px] font-semibold px-3 py-1 rounded-full glass-subtle" style="color: var(--lg-ac);">Propuesta Multi-Congregación</span>
+          </div>
+
+          <div class="grid ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-3'} gap-4 items-start">
+            ${cards.map(c => `
+              <div class="glass-panel rounded-3xl p-3.5 space-y-3 flex flex-col">
+                <a href="${c.src}" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl glass-subtle group">
+                  <img src="${c.src}" alt="${c.title}" loading="lazy" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+                </a>
+                <div class="space-y-1 px-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-sm font-semibold leading-tight">${c.title}</div>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full glass-subtle flex-shrink-0">${c.badge}</span>
+                  </div>
+                  <p class="text-xs leading-relaxed" style="color: var(--lg-text-secondary);">${c.desc}</p>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <a href="${c.src}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl text-xs font-semibold glass-card">Ver en grande</a>
+                  <a href="${c.src}" download class="flex-1 text-center py-2 rounded-xl text-xs font-semibold text-white" style="background: var(--lg-ac);">Descargar foto</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Main Viewport Renderer (Desktop vs Mobile Preview Frame)
+    // =========================================================================
+    function renderViewport() {
+      const host = document.getElementById('viewportHost');
+      const isMobile = state.viewMode === 'mobile';
+
+      let innerHTML = '';
+      if (state.activeTab === 'panel') {
+        if (isMobile) {
+          innerHTML = `
+            <div class="space-y-3.5">
+              ${buildACColumnHTML(true)}
+              ${buildZoomColumnHTML()}
+              ${buildAudioVideoColumnHTML()}
+            </div>
+          `;
+        } else {
+          innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+              ${buildACColumnHTML(false)}
+              ${buildZoomColumnHTML()}
+              ${buildAudioVideoColumnHTML()}
+            </div>
+          `;
+        }
+      } else if (state.activeTab === 'shutters') {
+        innerHTML = buildShuttersViewHTML(isMobile);
+      } else if (state.activeTab === 'mockups') {
+        innerHTML = buildMockupsViewHTML(isMobile);
+      } else {
+        innerHTML = buildServerViewHTML(isMobile);
+      }
+
+      if (isMobile) {
+        const cong = getSelectedCong();
+        host.innerHTML = `
+          <div class="py-1">
+            <div class="text-center text-xs mb-3" style="color: var(--lg-text-muted);">
+              Vista previa de <strong>Teléfono Móvil</strong> — Ideal para abrir o bajar los 2 shutters al llegar o salir del salón
+            </div>
+            <div class="mobile-simulator-shell space-y-3.5">
+              <!-- Mobile Top Status Header -->
+              <div class="flex items-center justify-between px-2 pt-1">
+                <div>
+                  <div class="text-sm font-bold leading-tight">${cong.name}</div>
+                  <div class="text-[11px]" style="color: var(--lg-text-muted);">Admin: ${state.selectedAdmin} · ${hasControlAccess() ? 'Turno Activo' : 'Solo lectura'}</div>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full"
+                  style="background: ${hasControlAccess() ? 'var(--lg-zoom-soft)' : 'var(--lg-warn-soft)'}; color: ${hasControlAccess() ? 'var(--lg-zoom)' : 'var(--lg-warn)'};">
+                  ${hasControlAccess() ? 'En turno' : 'Bloqueado'}
+                </span>
+              </div>
+
+              <!-- Mobile Scrollable Content -->
+              <div class="max-h-[620px] overflow-y-auto pr-0.5 space-y-3">
+                ${innerHTML}
+              </div>
+
+              <!-- Floating Apple Liquid Glass Mobile Bottom Nav -->
+              <nav class="glass-panel rounded-3xl p-1.5 grid grid-cols-4 gap-1">
+                ${[
+                  { id: 'panel', label: 'Salón' },
+                  { id: 'shutters', label: 'Shutters' },
+                  { id: 'server', label: 'Registro' },
+                  { id: 'mockups', label: 'Mockups' }
+                ].map(t => {
+                  const active = state.activeTab === t.id;
+                  return `<button data-mobile-tab="${t.id}" class="py-2 rounded-2xl text-xs font-semibold cursor-pointer transition-all"
+                    style="background: ${active ? 'var(--lg-pill-active)' : 'transparent'}; color: ${active ? 'var(--lg-text)' : 'var(--lg-text-muted)'};">
+                    ${t.label}
+                  </button>`;
+                }).join('')}
+              </nav>
+            </div>
+          </div>
+        `;
+      } else {
+        host.innerHTML = innerHTML;
+      }
+
+      bindViewportEvents();
+    }
+
+    // =========================================================================
+    // Interactive Event Bindings
+    // =========================================================================
+    function bindViewportEvents() {
+      // Mobile bottom nav tabs
+      document.querySelectorAll('[data-mobile-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.mobileTab;
+          renderAll();
+        });
+      });
+
+      // Master 4 Centrals toggle
+      const masterToggle = document.getElementById('masterCentralsToggle');
+      if (masterToggle) {
+        masterToggle.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const centrals = state.acUnits.filter(u => u.type === 'central');
+          const next = centrals.some(u => !u.on);
+          centrals.forEach(u => { u.on = next; });
+          addLog('A/C', `${next ? 'Encendió' : 'Apagó'} los 4 Aires Centrales del salón`);
+          showToast(`4 Aires Centrales ${next ? 'encendidos' : 'apagados'}.`, 'info');
+          renderAll();
+        });
+      }
+
+      // AC Presets
+      document.querySelectorAll('[data-ac-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const preset = btn.dataset.acPreset;
+          const targetTemp = Math.min(state.serverLimits.maxTemp, Math.max(state.serverLimits.minTemp, preset === 'reunion' ? 22 : 24));
+          const mode = preset === 'reunion' ? 'Frío' : 'Eco';
+          state.acUnits.filter(u => u.type === 'central').forEach(u => {
+            u.on = true;
+            u.temp = targetTemp;
+            u.mode = mode;
+          });
+          addLog('A/C', `Aplicó escena ${preset === 'reunion' ? 'Reunión' : 'Eco'} (${targetTemp}°C) en 4 centrales`);
+          showToast(`4 Centrales ajustados a ${targetTemp}°C (${mode}).`, 'info');
+          renderAll();
+        });
+      });
+
+      // Individual AC toggles
+      document.querySelectorAll('[data-ac-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const unit = state.acUnits.find(u => u.id === btn.dataset.acToggle);
+          if (!unit) return;
+          unit.on = !unit.on;
+          addLog('A/C', `${unit.on ? 'Encendió' : 'Apagó'} ${unit.name} (${unit.zone})`);
+          renderAll();
+        });
+      });
+
+      // AC Temp +/-
+      document.querySelectorAll('[data-ac-delta]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const [id, deltaStr] = btn.dataset.acDelta.split(':');
+          const delta = Number(deltaStr);
+          const unit = state.acUnits.find(u => u.id === id);
+          if (!unit) return;
+          const next = unit.temp + delta;
+          if (next < state.serverLimits.minTemp) {
+            showToast(`Límite del servidor alcanzado: mínimo ${state.serverLimits.minTemp}°C para proteger compresores.`, 'warn');
+            return;
+          }
+          if (next > state.serverLimits.maxTemp) {
+            showToast(`Límite del servidor alcanzado: máximo ${state.serverLimits.maxTemp}°C.`, 'warn');
+            return;
+          }
+          unit.on = true;
+          unit.temp = next;
+          addLog('A/C', `Ajustó ${unit.name} a ${unit.temp}°C`);
+          renderAll();
+        });
+      });
+
+      // AC Modes
+      document.querySelectorAll('[data-ac-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const [id, mode] = btn.dataset.acMode.split(':');
+          const unit = state.acUnits.find(u => u.id === id);
+          if (!unit) return;
+          unit.on = true;
+          unit.mode = mode;
+          addLog('A/C', `Cambió ${unit.name} a modo ${mode}`);
+          renderAll();
+        });
+      });
+
+      // Zoom Toggles
+      document.querySelectorAll('[data-zoom-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const key = btn.dataset.zoomToggle;
+          state.zoom[key] = !state.zoom[key];
+          const names = {
+            muteAll: 'Silenciar Participantes',
+            hallToZoom: 'Audio Salón → Zoom',
+            zoomToSpeakers: 'Zoom → Bocinas',
+            shareScreen: 'Compartir Pantalla TV',
+            platformCam: 'Cámara de Plataforma',
+            waitingRoom: 'Sala de Espera'
+          };
+          addLog('Zoom', `${state.zoom[key] ? 'Activó' : 'Desactivó'} ${names[key]}`);
+          renderAll();
+        });
+      });
+
+      // Quick Mute Zoom Participants
+      const pingMute = document.getElementById('pingZoomMuteBtn');
+      if (pingMute) {
+        pingMute.addEventListener('click', () => {
+          if (!guardControl()) return;
+          state.zoom.muteAll = true;
+          addLog('Zoom', `Silenció a los ${state.zoom.participants} participantes conectados`);
+          showToast(`Todos los participantes de Zoom (${state.zoom.participants}) silenciados.`, 'success');
+          renderAll();
+        });
+      }
+
+      // Zoom Start / End Session
+      const zoomBtn = document.getElementById('zoomSessionBtn');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          if (state.zoom.live) {
+            openModal({
+              title: '¿Finalizar sesión de Zoom?',
+              desc: `Se desconectarán los ${state.zoom.participants} dispositivos conectados actualmente a la sala de ${getSelectedCong().name}.`,
+              checklist: ['Detener transmisión de audio y pantalla compartida', 'Registrar cierre de sesión en auditoría'],
+              confirmLabel: 'Finalizar Zoom',
+              danger: true,
+              onConfirm: () => {
+                state.zoom.live = false;
+                state.zoom.shareScreen = false;
+                addLog('Zoom', 'Finalizó sesión de Zoom de la congregación');
+                showToast('Sesión de Zoom finalizada.', 'info');
+                renderAll();
+              }
+            });
+          } else {
+            state.zoom.live = true;
+            state.zoom.elapsedSeconds = 0;
+            state.zoom.participants = 14;
+            addLog('Zoom', `Inició nueva sesión Zoom (ID ${getSelectedCong().zoomRoomId})`);
+            showToast('Sesión de Zoom iniciada en vivo.', 'success');
+            renderAll();
+          }
+        });
+      }
+
+      // TV Power & Modes
+      const tvPower = document.getElementById('tvPowerToggle');
+      if (tvPower) {
+        tvPower.addEventListener('click', () => {
+          if (!guardControl()) return;
+          state.tvs.on = !state.tvs.on;
+          addLog('TV / Audio', `${state.tvs.on ? 'Encendió' : 'Apagó'} las Televisiones del Salón`);
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll('[data-tv-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const mode = btn.dataset.tvMode;
+          state.tvs.on = true;
+          state.tvs.mode = mode;
+          state.tvs.trackIndex = 0;
+          state.tvs.playing = mode !== 'pausa';
+          const labels = { musica: 'Música', fotos: 'Fotos', videos: 'Videos', zoom: 'Zoom en TV', pausa: 'Pausa' };
+          addLog('TV / Audio', `Cambió Televisiones a modo ${labels[mode]}`);
+          showToast(`Televisiones en modo ${labels[mode]}.`, 'info');
+          renderAll();
+        });
+      });
+
+      const playBtn = document.getElementById('mediaPlayBtn');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          state.tvs.on = true;
+          state.tvs.playing = !state.tvs.playing;
+          addLog('TV / Audio', `${state.tvs.playing ? 'Reprodujo' : 'Pausó'} multimedia en TVs`);
+          renderAll();
+        });
+      }
+
+      const prevBtn = document.getElementById('mediaPrevBtn');
+      const nextBtn = document.getElementById('mediaNextBtn');
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const list = MEDIA_CATALOG[state.tvs.mode] || [];
+          state.tvs.trackIndex = (state.tvs.trackIndex - 1 + list.length) % list.length;
+          renderAll();
+        });
+        nextBtn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const list = MEDIA_CATALOG[state.tvs.mode] || [];
+          state.tvs.trackIndex = (state.tvs.trackIndex + 1) % list.length;
+          renderAll();
+        });
+      }
+
+      // Speaker sliders & mute
+      document.querySelectorAll('[data-spk-vol]').forEach(slider => {
+        slider.addEventListener('input', e => {
+          if (!hasControlAccess()) {
+            const key = slider.dataset.spkVol;
+            e.target.value = state.speakers[key].volume;
+            guardControl();
+            return;
+          }
+          const key = slider.dataset.spkVol;
+          const val = Number(e.target.value);
+          state.speakers[key].volume = val;
+          state.speakers[key].muted = false;
+          const readout = document.querySelector(`[data-spk-readout="${key}"]`);
+          if (readout) {
+            readout.textContent = val + '%';
+            readout.style.color = 'var(--lg-av)';
+          }
+          if (key === 'main') {
+            const vu = document.getElementById('vuMeterBar');
+            if (vu) vu.style.width = Math.max(6, Math.round(val * 0.72)) + '%';
+          }
+        });
+        slider.addEventListener('change', e => {
+          if (!hasControlAccess()) return;
+          const key = slider.dataset.spkVol;
+          addLog('TV / Audio', `Ajustó volumen de Bocinas (${state.speakers[key].label}) a ${e.target.value}%`);
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-spk-mute]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const key = btn.dataset.spkMute;
+          state.speakers[key].muted = !state.speakers[key].muted;
+          addLog('TV / Audio', `${state.speakers[key].muted ? 'Silenció' : 'Activó'} bocinas de ${state.speakers[key].label}`);
+          renderAll();
+        });
+      });
+
+      // Microphones sliders & mute
+      document.querySelectorAll('[data-mic-level]').forEach(slider => {
+        slider.addEventListener('input', e => {
+          const mic = state.mics.find(m => m.id === slider.dataset.micLevel);
+          if (!mic) return;
+          if (!hasControlAccess()) {
+            e.target.value = mic.level;
+            guardControl();
+            return;
+          }
+          mic.level = Number(e.target.value);
+          mic.muted = false;
+          e.target.style.opacity = '1';
+        });
+        slider.addEventListener('change', e => {
+          if (!hasControlAccess()) return;
+          const mic = state.mics.find(m => m.id === slider.dataset.micLevel);
+          if (mic) {
+            addLog('Micrófonos', `Ajustó ganancia de ${mic.label} a ${e.target.value}%`);
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-mic-mute]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          const mic = state.mics.find(m => m.id === btn.dataset.micMute);
+          if (!mic) return;
+          mic.muted = !mic.muted;
+          addLog('Micrófonos', `${mic.muted ? 'Silenció' : 'Activó'} ${mic.label}`);
+          renderAll();
+        });
+      });
+
+      const muteAisles = document.getElementById('muteAisleMicsBtn');
+      if (muteAisles) {
+        muteAisles.addEventListener('click', () => {
+          if (!guardControl()) return;
+          state.mics.filter(m => m.id === 'pasillo1' || m.id === 'pasillo2').forEach(m => { m.muted = true; });
+          addLog('Micrófonos', 'Silenció ambos micrófonos de pasillo');
+          showToast('Micrófonos de Pasillo 1 y 2 silenciados.', 'info');
+          renderAll();
+        });
+      }
+
+      // Shutter Hold-to-Confirm Logic (1.0s press prevents accidental taps)
+      document.querySelectorAll('[data-shutter-hold]').forEach(btn => {
+        let timer = null;
+        let completed = false;
+        const fill = btn.querySelector('.hold-fill');
+        const id = btn.dataset.shutterHold;
+
+        const startHold = e => {
+          e.preventDefault();
+          if (!guardControl()) return;
+          const sh = state.shutters.find(s => s.id === id);
+          if (!sh || sh.moving) return;
+          completed = false;
+          fill.style.transition = 'width 0.95s linear';
+          fill.style.width = '100%';
+          timer = setTimeout(() => {
+            completed = true;
+            const nextOpen = sh.openPct >= 50 ? 0 : 100;
+            sh.moving = true;
+            sh.openPct = nextOpen;
+            addLog('Shutters', `${nextOpen === 100 ? 'Abrió' : 'Cerró'} ${sh.name} (${state.viewMode === 'mobile' ? 'Móvil' : 'Desktop'})`);
+            showToast(`${sh.name}: ${nextOpen === 100 ? 'abriendo puerta...' : 'bajando shutter...'}`, 'success');
+            renderAll();
+            setTimeout(() => {
+              sh.moving = false;
+              renderAll();
+            }, 850);
+          }, 950);
+        };
+
+        const cancelHold = () => {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+          if (!completed && fill) {
+            fill.style.transition = 'width 0.18s ease';
+            fill.style.width = '0%';
+            if (hasControlAccess()) {
+              showToast('Mantén presionado 1 segundo completo para confirmar el shutter.', 'info');
+            }
+          }
+        };
+
+        btn.addEventListener('mousedown', startHold);
+        btn.addEventListener('touchstart', startHold, { passive: false });
+        btn.addEventListener('mouseup', cancelHold);
+        btn.addEventListener('mouseleave', () => {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+            if (fill) { fill.style.transition = 'width 0.15s ease'; fill.style.width = '0%'; }
+          }
+        });
+        btn.addEventListener('touchend', cancelHold);
+        btn.addEventListener('touchcancel', cancelHold);
+      });
+
+      // Safe Closing Routine
+      const safeCloseBtn = document.getElementById('safeCloseRoutineBtn');
+      if (safeCloseBtn) {
+        safeCloseBtn.addEventListener('click', () => {
+          if (!guardControl()) return;
+          openModal({
+            title: 'Confirmar Cierre Seguro del Salón',
+            desc: 'Esta rutina dejará todo el salón apagado y cerrado de forma segura al finalizar la reunión.',
+            checklist: [
+              'Apagar los 4 Aires Centrales y el Aire Split de la Sala Auxiliar',
+              'Apagar Televisiones y silenciar Bocinas y los 4 Micrófonos',
+              'Finalizar la sesión de Zoom si sigue activa',
+              'Bajar Shutter 1 (Entrada Principal) y Shutter 2 (Puerta Lateral)'
+            ],
+            confirmLabel: 'Confirmar y Cerrar Salón',
+            danger: true,
+            onConfirm: () => {
+              state.acUnits.forEach(u => { u.on = false; });
+              state.tvs.on = false;
+              state.tvs.playing = false;
+              state.speakers.main.muted = true;
+              state.speakers.aux.muted = true;
+              state.mics.forEach(m => { m.muted = true; });
+              state.zoom.live = false;
+              state.zoom.shareScreen = false;
+              state.shutters.forEach(s => { s.openPct = 0; });
+              addLog('Cierre', 'Ejecutó Cierre Seguro completo (5 A/C, TVs, Audio, Zoom y 2 Shutters)');
+              showToast('Cierre Seguro completado. Todo apagado y shutters cerrados.', 'success');
+              renderAll();
+            }
+          });
+        });
+      }
+
+      // Server Limits Controls
+      document.querySelectorAll('[data-limit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [field, deltaStr] = btn.dataset.limit.split(':');
+          const delta = Number(deltaStr);
+          if (field === 'minTemp') {
+            const next = state.serverLimits.minTemp + delta;
+            if (next >= 18 && next <= state.serverLimits.maxTemp - 2) {
+              state.serverLimits.minTemp = next;
+              state.acUnits.forEach(u => { if (u.temp < next) u.temp = next; });
+              addLog('Servidor', `Actualizó temperatura mínima permitida a ${next}°C`, { id: 'servidor', name: 'Servidor Backend' });
+              renderAll();
+            }
+          } else if (field === 'maxTemp') {
+            const next = state.serverLimits.maxTemp + delta;
+            if (next >= state.serverLimits.minTemp + 2 && next <= 28) {
+              state.serverLimits.maxTemp = next;
+              state.acUnits.forEach(u => { if (u.temp > next) u.temp = next; });
+              addLog('Servidor', `Actualizó temperatura máxima permitida a ${next}°C`, { id: 'servidor', name: 'Servidor Backend' });
+              renderAll();
+            }
+          }
+        });
+      });
+
+      const preCoolSel = document.getElementById('preCoolSelect');
+      if (preCoolSel) {
+        preCoolSel.addEventListener('change', e => {
+          state.serverLimits.preCoolMinutes = Number(e.target.value);
+          addLog('Servidor', `Ajustó ventana de pre-enfriamiento a ${e.target.value} min antes`, { id: 'servidor', name: 'Servidor Backend' });
+          renderAll();
+        });
+      }
+
+      const autoOffSel = document.getElementById('autoOffSelect');
+      if (autoOffSel) {
+        autoOffSel.addEventListener('change', e => {
+          state.serverLimits.autoOffMinutes = Number(e.target.value);
+          addLog('Servidor', `Ajustó apagado automático de respaldo a +${e.target.value} min`, { id: 'servidor', name: 'Servidor Backend' });
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll('[data-activate-turn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.activateTurn;
+          state.activeShiftCongId = cid;
+          state.selectedCongId = cid;
+          const cong = getSelectedCong();
+          state.selectedAdmin = cong.admins[0];
+          addLog('Horario', `Turno demo activado para ${cong.name}`);
+          showToast(`Turno activo cambiado a ${cong.name}.`, 'success');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-log-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.logFilter = btn.dataset.logFilter;
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeaderControls();
+      renderShiftBanner();
+      renderViewport();
+    }
+
+    // =========================================================================
+    // Static Header & Modal Listeners
+    // =========================================================================
+    document.getElementById('congregationSelect').addEventListener('change', e => {
+      state.selectedCongId = e.target.value;
+      const cong = getSelectedCong();
+      state.selectedAdmin = cong.admins[0];
+      renderAll();
+      if (!hasControlAccess()) {
+        showToast(`Vista de ${cong.name}: bloqueada fuera de su horario asignado.`, 'warn');
+      } else {
+        showToast(`Perfil activo: ${cong.name} (${state.selectedAdmin}).`, 'success');
+      }
+    });
+
+    document.getElementById('adminSelect').addEventListener('change', e => {
+      state.selectedAdmin = e.target.value;
+      showToast(`Operando como administrador encargado: ${state.selectedAdmin}.`, 'info');
+      renderAll();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    document.getElementById('viewDesktopBtn').addEventListener('click', () => {
+      state.viewMode = 'desktop';
+      renderAll();
+    });
+
+    document.getElementById('viewMobileBtn').addEventListener('click', () => {
+      state.viewMode = 'mobile';
+      // When switching to Mobile for the demo, show Shutters first if on Panel so they immediately see the mobile use-case!
+      if (state.activeTab === 'panel') {
+        state.activeTab = 'shutters';
+        showToast('Vista Móvil activa: mostrando control de los 2 Shutters desde el teléfono.', 'info');
+      }
+      renderAll();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      renderAll();
+    });
+
+    document.getElementById('quickCloseBtn').addEventListener('click', () => {
+      state.activeTab = 'shutters';
+      renderAll();
+    });
+
+    document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      const cb = modalConfirmCallback;
+      closeModal();
+      if (cb) cb();
+    });
+    document.getElementById('modalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    // Live Zoom Timer + Subtle VU Animation (runs smoothly without re-rendering full DOM)
+    setInterval(() => {
+      if (state.zoom.live) {
+        state.zoom.elapsedSeconds += 1;
+        const timerEl = document.getElementById('zoomTimerText');
+        if (timerEl) timerEl.textContent = formatTimer(state.zoom.elapsedSeconds);
+      }
+      const vu = document.getElementById('vuMeterBar');
+      if (vu) {
+        const base = state.speakers.main.muted ? 0 : state.speakers.main.volume;
+        const jitter = base > 0 ? Math.round((Math.random() - 0.5) * 14) : 0;
+        const pct = Math.max(0, Math.min(100, Math.round(base * 0.72) + jitter));
+        vu.style.width = pct + '%';
+      }
+    }, 1000);
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
